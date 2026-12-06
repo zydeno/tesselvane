@@ -3,6 +3,6 @@
   "owner": { "name": "Zydeno Studio" },
   "description": "Free developer plugins by Zydeno Studio.",
   "plugins": [
-    { "name": "tesselvane", "source": "./", "description": "Claude Code skills that save design decisions to DESIGN.md, guide implementation and state testing, and run a Python audit for resolvable colour pairs and supported static sizes." }
+    { "name": "tesselvane", "source": "./", "description": "Claude Code skills that save design decisions to DESIGN.md, guide implementation and state testing, and audit resolvable colour pairs and supported static sizes." }
   ]
 }

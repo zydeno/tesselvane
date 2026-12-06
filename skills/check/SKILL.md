@@ -1,23 +1,29 @@
 ---
 name: check
 description: >-
-  Locate token files and run the Python checker for resolvable colour pairs,
-  touch-min tokens, CSS min-height, and font sizes. Apply fixes and repeat the
-  audit when requested.
+  Audit design tokens by reading the project's token sources: compute WCAG
+  contrast for explicit colour pairs, compare touch-target and font-size
+  values with the plugin's floors, and report what could not be verified.
 ---
 
 # Audit design tokens
 
 Resolve the selected package root and the absolute path to its `DESIGN.md` first. Use the path provided in the invocation or previous handoff. Otherwise determine the selected package from the task and ask which path to use if ambiguous. State the absolute path and pass it explicitly in every Tesselvane handoff.
 
-Read the design file at that path and the plugin README at `${CLAUDE_PLUGIN_ROOT}/README.md`. Locate the selected package's relevant CSS, SCSS, Tailwind theme, or Android resource files. Pass individual files explicitly. Start with the absolute design path, followed by implementation token sources in their intended override order.
+Read the design file at that path and the plugin README at `${CLAUDE_PLUGIN_ROOT}/README.md`. Locate the selected package's relevant CSS, SCSS, Tailwind theme, or Android resource files. Read the design tokens first, then the implementation token sources in their intended override order. A theme override takes precedence over a shared value, and implementation tokens take precedence over design tokens of the same name.
 
-```sh
-python -I -B "${CLAUDE_PLUGIN_ROOT}/scripts/tokens_check.py" --format both "/repo/packages/ui/DESIGN.md" "/repo/packages/ui/src/tokens.css"
-```
+## Measure
 
-Use the available Python 3 executable and shell-appropriate quoting. On PowerShell, use `$env:CLAUDE_PLUGIN_ROOT` if expanding the path in the shell. Read the Markdown for findings and JSON for the measured values and locations. For every explicit foreground/background pair, verify the intended role and themes. Declare an opaque underlay for translucent backgrounds when applicable. For missing checks, supply explicit pairs, resolvable local tokens, or measurable dimensions where the project supports them.
+For every explicit foreground/background pair in the `tokens` block or pair table, per theme:
 
-Report findings and coverage gaps without editing files in audit mode. Exit `0` means all measurements passed, `1` means a failed measurement or CSS candidate, and `2` means invalid input or no measurements. For each CSS candidate, find an element in markup, a template, or UI code that matches the selector or consumes the token. Confirm it is used in the relevant state and check its computed style before proposing a fix. When you cannot verify it, report it as a candidate. Review every `Not checked` entry and verify rendered hit areas and composited visuals in a browser, on a device, or in an emulator when available.
+1. Resolve both colours to sRGB. Declare an opaque underlay for translucent backgrounds; if none is known, mark the pair **Not checked**.
+2. Compute the WCAG 2.x contrast ratio: linearise each channel (`c/12.92` when `c <= 0.03928`, otherwise `((c+0.055)/1.055)^2.4`), take `L = 0.2126 R + 0.7152 G + 0.0722 B`, then `(L_light + 0.05) / (L_dark + 0.05)`. Use the arithmetic tools you have rather than estimating; show the numbers.
+3. Compare without rounding first: 4.5:1 for text, 3:1 for qualifying large text and meaningful icons.
 
-If the user requests fixes, update the design decision at the resolved path first when it changes, then align the implementation. Preserve visual roles, retest related states, and repeat the audit with the same design path and token sources. Report remaining failures and coverage gaps.
+Also compare static sizes: touch targets of at least 44 px (web) or 48 dp (Android), and text of at least 12 px or 12 sp. A smaller value in CSS is a **candidate**: find an element in markup, a template, or UI code that matches the selector or consumes the token, and check its computed style before proposing a fix. When you cannot verify it, report it as a candidate.
+
+Put anything you cannot determine statically in **Not checked**: conditional or layered rules you cannot order, shorthands, gradients, images, dynamic theme values, unresolved imports. Do not guess. Verify rendered hit areas and composited visuals in a browser, on a device, or in an emulator when available.
+
+## Report and fix
+
+Report findings and coverage gaps without editing files in audit mode. If the user requests fixes, update the design decision at the resolved path first when it changes, then align the implementation. Preserve visual roles, retest related states, and repeat the audit with the same design path and token sources. Report remaining failures and coverage gaps.
