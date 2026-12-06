@@ -1,0 +1,13 @@
+:root {
+  --body: rgb(118 118 118);
+}
+
+button,
+.toolbar a,
+[role="button"] {
+  min-height: var(--touch-min);
+}
+
+.caption {
+  font-size: 12px;
+}

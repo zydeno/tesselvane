@@ -1,0 +1,23 @@
+:root {
+  --body: #777777;
+}
+
+[data-theme="dark"] {
+  --mark: #131f27;
+}
+
+button {
+  min-height: 40px;
+}
+
+.toolbar a {
+  min-height: 44pt;
+}
+
+div[role="button"] {
+  min-height: var(--touch-min);
+}
+
+.caption {
+  font-size: 11px;
+}

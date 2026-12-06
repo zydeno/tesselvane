@@ -1,0 +1,25 @@
+{
+  "name": "tesselvane",
+  "displayName": "Tesselvane",
+  "version": "1.0.0",
+  "description": "Frontend design skills for Claude Code. Save design decisions to DESIGN.md, plan UI states, and check supported contrast pairs and static sizes.",
+  "author": {
+    "name": "Zydeno Studio"
+  },
+  "license": "MIT",
+  "keywords": [
+    "frontend design",
+    "design system",
+    "design tokens",
+    "accessibility",
+    "contrast",
+    "ui states"
+  ],
+  "icon": "./assets/tesselvane.svg",
+  "homepage": "https://zydeno.com/apps/tesselvane-frontend-design-system/",
+  "repository": "https://github.com/zydeno/tesselvane",
+  "documentationUrl": "https://github.com/zydeno/tesselvane#readme",
+  "supportUrl": "https://zydeno.com/support/",
+  "privacyPolicyUrl": "https://zydeno.com/tesselvane/claude-code/privacy.html",
+  "termsOfServiceUrl": "https://zydeno.com/tesselvane/claude-code/terms.html"
+}
