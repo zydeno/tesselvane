@@ -1,7 +1,7 @@
 {
   "name": "tesselvane",
   "displayName": "Tesselvane",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Frontend design skills for Claude Code. Save design decisions to DESIGN.md, plan UI states, and check supported contrast pairs and static sizes.",
   "author": {
     "name": "Zydeno Studio"
